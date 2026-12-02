@@ -4,6 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +15,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -120,8 +129,8 @@ private fun AuthScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.Start
     ) {
-        Text("LAW SUPREME", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.height(12.dp))
+        LawSupremeHero()
+        Spacer(Modifier.height(24.dp))
         Text(if (createAccount) "Create your student account" else "Welcome back", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(24.dp))
         OutlinedTextField(email, { email = it }, Modifier.fillMaxWidth(), label = { Text("Email") }, singleLine = true)
@@ -146,8 +155,8 @@ private fun AuthScreen(
 @Composable
 private fun HomeScreen(role: String, userId: String, onSignOut: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(28.dp), verticalArrangement = Arrangement.Center) {
-        Text("Law Supreme", style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(8.dp))
+        LawSupremeHero()
+        Spacer(Modifier.height(20.dp))
         Text(if (role == "owner") "Owner account" else "Student account", style = MaterialTheme.typography.titleMedium)
         Text("Role is loaded from the protected account profile.", style = MaterialTheme.typography.bodyMedium)
         Text("Account: ${userId.take(8)}…", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
@@ -155,5 +164,42 @@ private fun HomeScreen(role: String, userId: String, onSignOut: () -> Unit) {
         Text("Your courses and lessons will appear here in Phase 2.", style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(24.dp))
         Button(onClick = onSignOut) { Text("Sign out") }
+    }
+}
+
+@Composable
+private fun LawSupremeHero() {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(184.dp)
+            .clip(RoundedCornerShape(24.dp))
+    ) {
+        Image(
+            painter = painterResource(R.drawable.law_supreme_hero),
+            contentDescription = "Golden scales of justice resting on law books",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Brush.horizontalGradient(listOf(Color(0xC9071429), Color(0x00071429))))
+        )
+        Column(
+            Modifier
+                .align(Alignment.CenterStart)
+                .padding(horizontal = 20.dp, vertical = 16.dp)
+        ) {
+            Text("LAW SUPREME", style = MaterialTheme.typography.titleLarge, color = Color.White)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "CLAT  •  AILET  •  LAW ENTRANCE",
+                style = MaterialTheme.typography.labelSmall,
+                color = Color(0xFFF3CC7A)
+            )
+            Spacer(Modifier.height(8.dp))
+            Text("Your future in law starts here.", style = MaterialTheme.typography.bodyMedium, color = Color.White)
+        }
     }
 }
