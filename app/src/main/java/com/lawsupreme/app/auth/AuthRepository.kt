@@ -1,7 +1,8 @@
 package com.lawsupreme.app.auth
 
 import com.lawsupreme.app.data.SupabaseClientProvider
-import io.github.jan.supabase.auth.providers.Email
+import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.status.SessionStatus
 import io.github.jan.supabase.postgrest.from
 import kotlinx.serialization.json.jsonObject
