@@ -29,4 +29,6 @@ Requires JDK 17+ and Android SDK platform 35. Run `./gradlew assembleDebug`. The
 
 ## GitHub Actions
 
-`.github/workflows/build.yml` builds a debug APK on an Ubuntu x86_64 GitHub-hosted runner and uploads it as the `law-supreme-debug-apk` artifact for 14 days. The workflow uses the standard GitHub Actions runner SDK and does not need local Supabase credentials.
+`.github/workflows/build.yml` builds a debug APK on a GitHub-hosted Ubuntu runner and uploads it as the `law-supreme-debug-apk` artifact for 14 days. Add repository Actions secrets named `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`; the workflow writes them to an ignored, temporary `local.properties` before building and never prints them. Local builds continue to use `local.properties`.
+
+The publishable key is embedded in the APK as required by client-side Supabase auth. It is designed for client use; protect data with database grants and RLS policies. Never put a Supabase secret/service-role key in the app.

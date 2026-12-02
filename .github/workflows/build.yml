@@ -41,6 +41,17 @@ jobs:
           yes | sdkmanager --licenses >/dev/null || true
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
+      - name: Write Supabase build configuration
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_PUBLISHABLE_KEY:-}" ]; then
+            echo "Required GitHub Actions secrets are missing: SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY."
+            exit 1
+          fi
+          printf 'supabase.url=%s\nsupabase.publishableKey=%s\n' "$SUPABASE_URL" "$SUPABASE_PUBLISHABLE_KEY" > local.properties
+
       - name: Assemble debug APK
         run: ./gradlew --no-daemon assembleDebug
 
